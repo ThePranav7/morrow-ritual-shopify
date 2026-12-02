@@ -1,0 +1,27 @@
+<div class="morrow-announcement">{{ section.settings.announcement | escape }}</div>
+<header class="morrow-header">
+  <div class="morrow-header__inner">
+    <button class="morrow-menu-toggle" type="button" aria-expanded="false" aria-controls="morrow-navigation" aria-label="Open menu" data-morrow-menu-toggle><span></span><span></span></button>
+    <nav class="morrow-header__links" id="morrow-navigation" aria-label="Main navigation" data-morrow-menu>
+      {% if section.settings.menu != blank %}
+        {% for link in section.settings.menu.links %}
+          <a href="{{ link.url }}">{{ link.title | escape }}</a>
+        {% endfor %}
+      {% else %}
+        <a href="{{ routes.root_url }}">Home</a><a href="/collections/all">Shop</a><a href="/pages/build-your-box">Build Your Box</a>
+      {% endif %}
+    </nav>
+    <a class="morrow-header__brand" href="{{ routes.root_url }}">morrow<small>ritual goods</small></a>
+    <div class="morrow-header__actions"><a class="morrow-header__cart" href="{{ routes.cart_url }}">Bag ({{ cart.item_count }})</a></div>
+  </div>
+</header>
+{% schema %}
+{
+  "name": "Morrow header",
+  "settings": [
+    {"type":"text","id":"announcement","label":"Announcement bar","default":"A little ritual goes a long way · complimentary shipping over $75"},
+    {"type":"link_list","id":"menu","label":"Navigation menu","default":"main-menu"}
+  ]
+}
+{% endschema %}
+

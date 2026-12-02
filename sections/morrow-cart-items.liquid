@@ -1,0 +1,50 @@
+<section class="morrow-cart">
+  {% if cart.item_count == 0 %}
+    <div class="morrow-cart__empty"><span class="morrow-kicker">A softer day is waiting</span><h1 class="morrow-cart__heading">Your bag is taking a breath.</h1><a class="morrow-button" href="{{ routes.root_url }}">Keep exploring <span aria-hidden="true">↗</span></a></div>
+  {% else %}
+    <h1 class="morrow-cart__heading">Your bag</h1>
+    <form action="{{ routes.cart_url }}" method="post" id="MorrowCartForm">
+      <div class="morrow-cart__layout">
+        <div>
+          {% assign current_box_id = '' %}
+          {% assign box_open = false %}
+          {% for item in cart.items %}
+            {% assign item_box_id = item.properties['_morrow_box_id'] | default: '' %}
+            {% if item_box_id != current_box_id %}
+              {% if box_open %}</div>{% assign box_open = false %}{% endif %}
+              {% if item_box_id != blank %}
+                <div class="morrow-cart-box">
+                  <div class="morrow-cart-box__heading"><h2>Your Build Your Box set</h2><span>Picked together · 3 rituals</span></div>
+                {% assign box_open = true %}
+              {% endif %}
+            {% endif %}
+            <article class="morrow-cart-item">
+              <a href="{{ item.url }}" aria-label="View {{ item.product.title | escape }}">
+                {% if item.image %}{{ item.image | image_url: width: 240 | image_tag: loading: 'lazy', alt: item.image.alt }}{% endif %}
+              </a>
+              <div><h3><a href="{{ item.url }}">{{ item.product.title | escape }}</a></h3>
+                <div class="morrow-cart-item__meta">
+                  {% unless item.product.has_only_default_variant %}{{ item.variant.title | escape }}<br>{% endunless %}
+                  Quantity <input name="updates[]" type="number" min="0" value="{{ item.quantity }}" aria-label="Quantity for {{ item.product.title | escape }}" style="width:54px;padding:3px;border:1px solid #d8d5ca;background:transparent;color:#203b32">
+                  {% for property in item.properties %}
+                    {% assign property_key = property.first | slice: 0 %}
+                    {% if property.last != blank and property_key != '_' and property.first != 'Ritual box' %}<br>{{ property.first | escape }}: {{ property.last | escape }}{% endif %}
+                  {% endfor %}
+                </div>
+              </div>
+              <div class="morrow-cart-item__price">{{ item.final_line_price | money }}<a class="morrow-cart-item__remove" href="{{ routes.cart_change_url }}?line={{ forloop.index }}&quantity=0">Remove</a></div>
+            </article>
+            {% assign current_box_id = item_box_id %}
+          {% endfor %}
+          {% if box_open %}</div>{% endif %}
+          <button class="morrow-button morrow-button--light" type="submit" name="update">Update bag</button>
+        </div>
+        <aside class="morrow-cart__summary"><h2>Order summary</h2><div class="morrow-cart__total"><span>Subtotal</span><strong>{{ cart.total_price | money }}</strong></div><p>Shipping and taxes are calculated at checkout.</p><button class="morrow-button" type="submit" name="checkout">Continue to checkout <span aria-hidden="true">↗</span></button></aside>
+      </div>
+    </form>
+  {% endif %}
+</section>
+{% schema %}
+{"name":"Morrow grouped cart","settings":[]}
+{% endschema %}
+

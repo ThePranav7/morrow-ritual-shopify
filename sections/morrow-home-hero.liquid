@@ -1,0 +1,34 @@
+<section class="morrow-hero">
+  <div class="morrow-hero__copy">
+    <span class="morrow-kicker">{{ section.settings.kicker | escape }}</span>
+    <h1>{{ section.settings.heading | escape }}</h1>
+    <p>{{ section.settings.body | escape }}</p>
+    <a class="morrow-button" href="{{ section.settings.button_link | default: '/pages/build-your-box' }}">{{ section.settings.button_label | escape }} <span aria-hidden="true">↗</span></a>
+  </div>
+  <div class="morrow-hero__art">
+    {% if section.settings.image != blank %}
+      {{ section.settings.image | image_url: width: 1400 | image_tag: class: 'morrow-hero__image', loading: 'eager', alt: section.settings.image.alt }}
+    {% else %}
+      <img class="morrow-hero__image" src="{{ 'morrow-hero.svg' | asset_url }}" alt="Illustrated botanical still life in the Morrow Ritual palette">
+    {% endif %}
+    <div class="morrow-hero__seal">{{ section.settings.seal | escape }}</div>
+  </div>
+</section>
+<section class="morrow-promise">{{ section.settings.promise | escape }}</section>
+{% schema %}
+{
+  "name": "Morrow hero",
+  "settings": [
+    {"type":"text","id":"kicker","label":"Kicker","default":"A softer start, a slower finish"},
+    {"type":"text","id":"heading","label":"Heading","default":"Make room for a little more calm."},
+    {"type":"textarea","id":"body","label":"Description","default":"Botanical bath, body and home rituals made to bring you back to yourself."},
+    {"type":"text","id":"button_label","label":"Button label","default":"Find your ritual"},
+    {"type":"url","id":"button_link","label":"Button link"},
+    {"type":"image_picker","id":"image","label":"Hero image"},
+    {"type":"text","id":"seal","label":"Round seal","default":"A little ritual goes a long way"},
+    {"type":"text","id":"promise","label":"Promise line","default":"Less rush. More room to feel like you."}
+  ],
+  "presets":[{"name":"Morrow hero"}]
+}
+{% endschema %}
+

@@ -1,0 +1,36 @@
+<section class="morrow-featured">
+  <div class="morrow-featured__header"><div><span class="morrow-kicker">{{ section.settings.kicker | escape }}</span><h2 class="morrow-section-heading">{{ section.settings.heading | escape }}</h2></div><a class="morrow-button morrow-button--light" href="{{ section.settings.link | default: '/collections/all' }}">{{ section.settings.button_label | escape }} <span aria-hidden="true">↗</span></a></div>
+  {% assign featured_collection = section.settings.collection %}
+  {% if featured_collection != blank and featured_collection.products_count > 0 %}
+    <div class="morrow-product-grid">
+      {% for product in featured_collection.products limit: section.settings.products_to_show %}
+        <article class="morrow-product-card">
+          <a class="morrow-product-card__image" href="{{ product.url }}">
+            {% if product.featured_image %}
+              {{ product.featured_image | image_url: width: 900 | image_tag: loading: 'lazy', alt: product.featured_image.alt }}
+            {% endif %}
+          </a>
+          <h3><a href="{{ product.url }}">{{ product.title | escape }}</a></h3>
+          <div class="morrow-product-card__meta"><span>{{ product.type | default: 'Daily ritual' | escape }}</span><span>{{ product.price | money }}</span></div>
+        </article>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="morrow-empty">Choose the Ritual Cabinet collection in the theme editor to show products here.</p>
+  {% endif %}
+</section>
+{% schema %}
+{
+  "name":"Morrow featured rituals",
+  "settings":[
+    {"type":"text","id":"kicker","label":"Kicker","default":"Find a softer moment"},
+    {"type":"text","id":"heading","label":"Heading","default":"Little things, deeply felt."},
+    {"type":"collection","id":"collection","label":"Product collection"},
+    {"type":"range","id":"products_to_show","min":2,"max":4,"step":1,"default":4,"label":"Products to show"},
+    {"type":"text","id":"button_label","label":"Button label","default":"Shop all rituals"},
+    {"type":"url","id":"link","label":"Button link"}
+  ],
+  "presets":[{"name":"Morrow featured rituals"}]
+}
+{% endschema %}
+

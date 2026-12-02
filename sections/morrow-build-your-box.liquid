@@ -1,0 +1,66 @@
+<section class="morrow-builder" data-morrow-box data-root="{{ routes.root_url }}" data-currency="{{ cart.currency.iso_code | default: shop.currency }}">
+  <header class="morrow-builder__intro">
+    <span class="morrow-kicker">{{ section.settings.kicker | escape }}</span>
+    <h1>{{ section.settings.heading | escape }}</h1>
+    <p>{{ section.settings.body | escape }}</p>
+  </header>
+  <div class="morrow-builder__progress" aria-live="polite">
+    <span class="morrow-builder__count"><strong data-morrow-count>0</strong> / 3 chosen</span>
+    <span class="morrow-builder__selection" data-morrow-selection>Choose any three rituals</span>
+    <span class="morrow-builder__count">Box total <strong data-morrow-total>—</strong></span>
+  </div>
+
+  {% assign box_collection = section.settings.collection %}
+  {% if box_collection != blank and box_collection.products_count > 0 %}
+    <div class="morrow-builder__grid">
+      {% for product in box_collection.products limit: section.settings.product_limit %}
+        {% assign selected_variant = product.selected_or_first_available_variant %}
+        {% if selected_variant != blank %}
+          <article class="morrow-builder-card" data-morrow-card data-product-id="{{ product.id }}" data-variant-id="{{ selected_variant.id }}" data-price="{{ selected_variant.price }}" data-available="{{ product.available }}" data-product-title="{{ product.title | escape }}">
+            <div class="morrow-builder-card__image">
+              {% if product.featured_image %}
+                {{ product.featured_image | image_url: width: 900 | image_tag: loading: 'lazy', alt: product.featured_image.alt }}
+              {% endif %}
+              <span class="morrow-builder-card__badge">{{ product.type | default: 'Daily ritual' | escape }}</span>
+            </div>
+            <div class="morrow-builder-card__body">
+              <h2>{{ product.title | escape }}</h2>
+              <div class="morrow-builder-card__description">{{ product.description | strip_html | truncate: 105 }}</div>
+              {% if product.variants.size > 1 %}
+                <label class="visually-hidden" for="MorrowVariant-{{ section.id }}-{{ product.id }}">Choose an option</label>
+                <select class="morrow-builder-card__variant" id="MorrowVariant-{{ section.id }}-{{ product.id }}" data-morrow-variant>
+                  {% for variant in product.variants %}
+                    <option value="{{ variant.id }}" data-price="{{ variant.price }}" data-available="{{ variant.available }}" {% if variant.id == selected_variant.id %}selected{% endif %} {% unless variant.available %}disabled{% endunless %}>{{ variant.title | escape }}{% unless variant.available %} · Sold out{% endunless %}</option>
+                  {% endfor %}
+                </select>
+              {% endif %}
+              <div class="morrow-builder-card__foot">
+                <span class="morrow-builder-card__price" data-morrow-card-price>{{ selected_variant.price | money }}</span>
+                <button type="button" class="morrow-select" data-morrow-select aria-pressed="false" {% unless product.available %}disabled{% endunless %}>{% if product.available %}Add to box{% else %}Sold out{% endif %}</button>
+              </div>
+            </div>
+          </article>
+        {% endif %}
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="morrow-empty">Choose the Ritual Cabinet collection in this section’s settings to load your products.</p>
+  {% endif %}
+  <button class="morrow-button morrow-builder__submit" type="button" data-morrow-submit disabled>{{ section.settings.button_label | escape }} <span aria-hidden="true">↗</span></button>
+  <p class="morrow-builder__message" data-morrow-message role="status"></p>
+</section>
+{% schema %}
+{
+  "name":"Build Your Box",
+  "settings":[
+    {"type":"text","id":"kicker","label":"Kicker","default":"A set of three, chosen by you"},
+    {"type":"text","id":"heading","label":"Heading","default":"Build your own little ritual."},
+    {"type":"textarea","id":"body","label":"Description","default":"Choose exactly three things to bring into your day. Your picks travel together as one Morrow box."},
+    {"type":"collection","id":"collection","label":"Products collection"},
+    {"type":"range","id":"product_limit","min":3,"max":18,"step":1,"default":12,"label":"Maximum products to display"},
+    {"type":"text","id":"button_label","label":"Add button label","default":"Add 3 products to cart"}
+  ],
+  "presets":[{"name":"Build Your Box"}]
+}
+{% endschema %}
+

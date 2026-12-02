@@ -1,0 +1,16 @@
+<footer class="morrow-footer">
+  <div class="morrow-footer__top">
+    <div><a class="morrow-footer__brand" href="{{ routes.root_url }}">morrow</a><p class="morrow-footer__tagline">Small, sensory rituals for softer edges and slower days.</p></div>
+    <div><h2 class="morrow-footer__heading">Find your way</h2><div class="morrow-footer__links"><a href="{{ routes.root_url }}">Home</a><a href="/collections/all">Shop all</a><a href="/pages/build-your-box">Build Your Box</a><a href="/pages/our-story">Our story</a></div></div>
+    <div><h2 class="morrow-footer__heading">Notes from Morrow</h2><p class="morrow-footer__tagline">Occasional care notes, new rituals and things worth keeping.</p>
+      {% form 'customer', class: 'morrow-footer__newsletter' %}
+        <input type="hidden" name="contact[tags]" value="newsletter"><label class="visually-hidden" for="MorrowNewsletter-{{ section.id }}">Email address</label><input id="MorrowNewsletter-{{ section.id }}" type="email" name="contact[email]" value="{{ form.email }}" placeholder="Your email address" autocorrect="off" autocapitalize="off" required><button type="submit" aria-label="Subscribe">↗</button>
+      {% endform %}
+    </div>
+  </div>
+  <div class="morrow-footer__legal"><span>© {{ 'now' | date: '%Y' }} Morrow Ritual</span><span>Made for an easier exhale.</span></div>
+</footer>
+{% schema %}
+{"name":"Morrow footer","settings":[]}
+{% endschema %}
+
