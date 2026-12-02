@@ -2,6 +2,8 @@
 
 A Dawn-based, no-app Shopify storefront concept for Morrow Ritual, a new botanical self-care brand. The overlay adds a branded homepage, header, footer, mobile menu, “Build Your Box” page, and a cart page that visually groups the three selected products under one box.
 
+Source repository: https://github.com/ThePranav7/morrow-ritual-shopify
+
 ## Start with Dawn
 
 This folder contains the custom theme files and Dawn integration notes. Shopify themes do not support child themes, so first create a Dawn theme checkout and then copy these files into it.
